@@ -6,7 +6,7 @@ import { groupHref, componentHref } from '../data/slugs.mjs';
 interface Props { kind: 'settings' | 'components' }
 const items =
   Astro.props.kind === 'settings'
-    ? data.groups.map((g) => ({ href: groupHref(g.id), num: g.order, title: g.title, text: g.summary, meta: g.scope }))
+    ? data.groups.map((g) => ({ href: groupHref(g.id), num: g.order, title: g.title, text: g.summary, meta: `${g.settings.filter((f) => f.type !== 'static').length} خياراً` }))
     : data.components.map((c, i) => ({
         href: componentHref(c.path),
         num: i + 1,

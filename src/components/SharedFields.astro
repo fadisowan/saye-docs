@@ -3,6 +3,7 @@
 import data from '../data/saye.json';
 import { componentHref } from '../data/slugs.mjs';
 import { typeLabel } from '../data/format.mjs';
+import shared from '../data/explain/shared.json';
 
 const map = new Map<string, { field: any; blocks: { title: string; href: string }[] }>();
 for (const c of data.components) {
@@ -26,6 +27,13 @@ const shared = [...map.values()].filter((e) => e.blocks.length > 1).sort((a, b) 
         <li><span>النوع</span>{typeLabel(field)}</li>
         <li><span>في</span>{blocks.length} أقسام</li>
       </ul>
+      {shared[field.id]?.what && <p class="sy-field-desc">{shared[field.id].what}</p>}
+      {shared[field.id]?.options && (
+        <ul class="sy-values">
+          {(field.options ?? []).map((o: any) => <li><strong>{o.label}</strong><span>{shared[field.id].options[o.value]}</span></li>)}
+        </ul>
+      )}
+      {shared[field.id]?.when && <p class="sy-field-when"><span>انتبه:</span> {shared[field.id].when}</p>}
       <p class="sy-field-options"><span>الأقسام:</span> {blocks.map((b, i) => <>{i > 0 && '، '}<a href={b.href}>{b.title}</a></>)}</p>
     </section>
   ))}

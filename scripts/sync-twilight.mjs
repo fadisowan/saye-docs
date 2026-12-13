@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
-const source = path.resolve(root, process.argv[2] ?? '../SAYERact/twilight.json');
+const source = path.resolve(root, process.argv[2] ?? '../../../twilight.json');
 const out = path.join(root, 'src/data/saye.json');
 const theme = JSON.parse(fs.readFileSync(source, 'utf8'));
 
@@ -58,7 +58,8 @@ const components = theme.components.map((c) => ({
   path: c.path,
   title: ar(c.title),
   titleEn: c.title?.en ?? '',
-  fields: (c.fields ?? []).map(field),
+  // «معاينة الأشكال» (sy_pic) is a picture inside the editor's own panel: nothing to set, nothing to explain
+  fields: (c.fields ?? []).filter((f) => f.id !== 'sy_pic').map(field),
 }));
 
 const data = {

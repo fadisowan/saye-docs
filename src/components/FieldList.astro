@@ -1,19 +1,33 @@
 ---
 /**
- * The theme's own settings, straight from src/data/saye.json: name, kind, default, range, hint, options,
- * and when it shows. Used by the settings pages (group) and the home block pages (fields).
+ * The theme's own settings, from src/data/saye.json (name, kind, default, range, values, when it shows), each with
+ * its written explanation (src/data/explain/) and a picture of every value that changes the look
+ * (src/assets/previews/opt-….webp). Used by the settings pages (group) and the home block pages (fields).
  */
+import { Image } from 'astro:assets';
 import { typeLabel, defaultLabel, rangeLabel, conditionLabel } from '../data/format.mjs';
+import { explain, optionPicture } from '../data/explain.mjs';
 
 interface Props {
   fields: any[];
+  /** The group's id or the block's path: where the explanations and the pictures are looked up */
+  scope: string;
   nested?: boolean;
 }
-const { fields, nested = false } = Astro.props;
-const shown = fields;
+const { fields, scope, nested = false } = Astro.props;
+
+const values = (f: any) =>
+  f.type === 'boolean' ? [{ value: true, label: 'مفعّل' }, { value: false, label: 'مطفأ' }] : f.options && !f.source ? f.options : [];
+const rows = fields.map((f) => {
+  if (f.type === 'static') return { f };
+  const about = explain(scope, f.id);
+  const options = values(f).map((o: any) => ({ ...o, text: about?.options?.[o.value], picture: optionPicture(scope, f, o.value) }));
+  const pictures = options.filter((o: any) => o.picture);
+  return { f, about, options, pictures, wide: pictures.some((o: any) => o.picture.image.width / o.picture.image.height > 3), example: pictures.length > 0 && pictures.every((o: any) => o.picture.example) };
+});
 ---
 <div class:list={['sy-fields', { 'sy-fields--nested': nested }]}>
-  {shown.map((f) =>
+  {rows.map(({ f, about, options, pictures, wide, example }) =>
     f.type === 'static' ? (
       <p class="sy-field-note">{f.value}</p>
     ) : (
@@ -26,16 +40,50 @@ const shown = fields;
           <li><span>النوع</span>{typeLabel(f)}</li>
           {defaultLabel(f) && <li><span>الافتراضي</span>{defaultLabel(f)}</li>}
           {rangeLabel(f) && <li><span>الحدود</span>{rangeLabel(f)}</li>}
+          {about?.where && <li><span>يعمل على</span>{about.where}</li>}
         </ul>
-        {f.description && <p class="sy-field-desc">{f.description}</p>}
-        {f.options && !f.source && (
-          <p class="sy-field-options"><span>الخيارات:</span> {f.options.map((o: any) => `«${o.label}»`).join('، ')}</p>
+        {(about?.what ?? f.description) && <p class="sy-field-desc">{about?.what ?? f.description}</p>}
+        {f.type !== 'boolean' && options.length > 0 && (
+          <ul class="sy-values">
+            {options.map((o: any) => (
+              <li><strong>{o.label}</strong>{o.text && <span>{o.text}</span>}</li>
+            ))}
+          </ul>
         )}
+        {pictures.length > 0 && !example && (
+          <ul class:list={['sy-value-shots', { 'sy-value-shots--wide': wide }]} data-n={pictures.length}>
+            {pictures.map((o: any) => (
+              <li>
+                <figure class="image-slot image-slot--value">
+                  <Image src={o.picture.image} alt={`«${f.label}»: ${o.label}`} widths={[400, 800, 1200]} sizes="(max-width: 50rem) 100vw, 22rem" />
+                  <figcaption>{o.label}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        )}
+        {example && (
+          <details class="sy-field-children">
+            <summary>صور للقيم (مثال من مكان آخر في المتجر)</summary>
+            <ul class:list={['sy-value-shots', { 'sy-value-shots--wide': wide }]} data-n={pictures.length}>
+              {pictures.map((o: any) => (
+                <li>
+                  <figure class="image-slot image-slot--value">
+                    <Image src={o.picture.image} alt={`«${f.label}»: ${o.label}`} widths={[400, 800, 1200]} sizes="(max-width: 50rem) 100vw, 22rem" />
+                    <figcaption>{o.label}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {about?.when && <p class="sy-field-when"><span>انتبه:</span> {about.when}</p>}
+        {about?.tip && <p class="sy-field-when"><span>نصيحة:</span> {about.tip}</p>}
         {conditionLabel(f, fields) && <p class="sy-field-when"><span>يظهر في اللوحة حين</span> {conditionLabel(f, fields)}</p>}
         {f.fields && (
           <details class="sy-field-children">
             <summary>حقول كل عنصر ({f.fields.length})</summary>
-            <Astro.self fields={f.fields} nested />
+            <Astro.self fields={f.fields} scope={scope} nested />
           </details>
         )}
       </section>

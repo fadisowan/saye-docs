@@ -9,6 +9,7 @@ if (!group) throw new Error(`مجموعة غير موجودة في saye.json: ${
 ---
 <p class="sy-group-meta">
   <span class="sy-chip">{group.order} من {data.groups.length}</span>
+  <span class="sy-chip sy-chip--quiet">{group.settings.filter((f) => f.type !== 'static').length} خياراً</span>
   {group.scope && <span class="sy-chip sy-chip--quiet">{group.scope}</span>}
 </p>
-<FieldList fields={group.settings} />
+<FieldList fields={group.settings} scope={group.id} />

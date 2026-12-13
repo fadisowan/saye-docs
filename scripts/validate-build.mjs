@@ -43,8 +43,28 @@ for (const file of htmlFiles) {
   }
 }
 
+// Every option of the theme has an explanation: what it does, where it works, and what each value does.
+const read = (name) => JSON.parse(fs.readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'));
+const theme = read('saye');
+const shared = read('explain/shared');
+const texts = { ...read('explain/settings'), ...read('explain/blocks-a'), ...read('explain/blocks-b') };
+const flat = (fields) => fields.flatMap((field) => [field, ...flat(field.fields || [])]).filter((field) => field.type !== 'static');
+let options = 0;
+for (const [scope, fields] of [...theme.groups.map((g) => [g.id, g.settings]), ...theme.components.map((c) => [c.path, c.fields])]) {
+  for (const field of flat(fields)) {
+    options += 1;
+    const text = texts[scope]?.[field.id] ?? shared[field.id];
+    if (!text?.what || !text?.where) problems.push(`خيار بلا شرح: ${scope} «${field.label}»`);
+    if (field.options && !field.source) {
+      for (const option of field.options) {
+        if (!text?.options?.[option.value]) problems.push(`قيمة بلا شرح: ${scope} «${field.label}» = ${option.label}`);
+      }
+    }
+  }
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`البناء سليم: ${pages.length} صفحة متوقعة، و${htmlFiles.length} ملف HTML بلا روابط داخلية مكسورة.`);
+console.log(`البناء سليم: ${pages.length} صفحة متوقعة، و${htmlFiles.length} ملف HTML بلا روابط داخلية مكسورة، و${options} خياراً لكل منها شرح.`);

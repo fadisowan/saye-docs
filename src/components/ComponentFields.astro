@@ -13,4 +13,4 @@ const count = block.fields.filter((f) => f.type !== 'static').length;
   <span class="sy-chip sy-chip--quiet">اسمه بالإنجليزية: <bdi>{block.titleEn}</bdi></span>
   <span class="sy-chip sy-chip--quiet">المسار: <code dir="ltr">{block.path}</code></span>
 </p>
-<FieldList fields={block.fields} />
+<FieldList fields={block.fields} scope={block.path} />
