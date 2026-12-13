@@ -34,6 +34,8 @@ const htmlFiles = [];
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
+  // «و**«نص»**» is not bold in Markdown: the stars reach the reader
+  if (html.replace(/<(script|style|pre|code)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '').includes('**')) problems.push(`علامات ** ظاهرة في النص: ${path.relative(dist, file)}`);
   for (const [, url] of html.matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
     if (!url.startsWith(base)) continue;
     const rel = decodeURI(url.slice(base.length));

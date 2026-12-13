@@ -23,6 +23,8 @@ export function defaultLabel(f) {
   if (f.defaultCount) return f.defaultCount === 1 ? 'عنصر واحد جاهز' : f.defaultCount === 2 ? 'عنصران جاهزان' : `${f.defaultCount} عناصر جاهزة`;
   if (typeof f.default === 'object') return null;
   if (f.default === undefined || f.default === '') return null;
+  // A default picture is an address, which says nothing to the merchant
+  if (f.type === 'image' || /^https?:\/\//.test(String(f.default))) return 'صورة مؤقتة، استبدلها بصورتك';
   return String(f.default);
 }
 
