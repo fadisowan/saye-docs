@@ -735,7 +735,7 @@
           "type": "string",
           "format": "text",
           "label": "نهاية العدّاد",
-          "description": "بتوقيت السعودية: 2026-12-31 23:59 أو 31/12/2026، بأرقام عربية أو إنجليزية. وقت وحده = يومياً. فارغ = لا عدّاد.",
+          "description": "بتوقيت السعودية: 2027-12-31 23:59 أو 31/12/2027، بأرقام عربية أو إنجليزية. وقت وحده = يومياً. فارغ = لا عدّاد.",
           "maxLength": 20,
           "conditions": [
             {
@@ -1279,6 +1279,11 @@
               "id": "submenu_type",
               "op": "=",
               "value": "mega"
+            },
+            {
+              "id": "h3_mega_mode",
+              "op": "=",
+              "value": "items"
             }
           ]
         },
@@ -1301,6 +1306,11 @@
               "id": "submenu_type",
               "op": "=",
               "value": "mega"
+            },
+            {
+              "id": "h3_mega_mode",
+              "op": "=",
+              "value": "items"
             }
           ]
         },
@@ -1330,7 +1340,7 @@
           "format": "dropdown-list",
           "label": "القائمة الكبيرة: روابط سريعة أسفلها",
           "source": "categories",
-          "description": "تصنيفات مختارة، كبسولات أسفل كل لوحة بأسمائها في سلة. فارغ = لا روابط.",
+          "description": "تصنيفات مختارة، كبسولات أسفل كل لوحة بأسمائها في سلة. يظهر أول 6. فارغ = لا روابط.",
           "multi": true,
           "conditions": [
             {
@@ -1342,6 +1352,11 @@
               "id": "submenu_type",
               "op": "=",
               "value": "mega"
+            },
+            {
+              "id": "h3_mega_mode",
+              "op": "=",
+              "value": "items"
             }
           ]
         },
@@ -1899,14 +1914,7 @@
               "label": "نافذة في وسط الشاشة"
             }
           ],
-          "default": "تملأ الشاشة",
-          "conditions": [
-            {
-              "id": "product_open",
-              "op": "=",
-              "value": "layer"
-            }
-          ]
+          "default": "تملأ الشاشة"
         },
         {
           "id": "category_open",
@@ -2641,7 +2649,7 @@
           "format": "dropdown-list",
           "label": "منتجات مقترحة داخل السلة",
           "source": "products",
-          "description": "قطع تكمّل الطلب (إكسسوار، عيّنة، تغليف). فارغ = لا مقترحات في السلة الجانبية، وأحدث 4 منتجات في صفحة السلة.",
+          "description": "قطع تكمّل الطلب (إكسسوار، عيّنة، تغليف). يظهر أول 6 في السلة الجانبية. فارغ = لا مقترحات في السلة الجانبية، وأحدث 4 منتجات في صفحة السلة.",
           "multi": true
         },
         {
@@ -3059,17 +3067,10 @@
           "type": "string",
           "format": "textarea",
           "label": "الرسالة الجاهزة عند فتح المحادثة",
-          "description": "{product} = اسم المنتج في صفحته.",
+          "description": "{product} = اسم المنتج في صفحته. للزر العائم وبطاقة «تواصل» في الأسئلة الشائعة.",
           "default": "السلام عليكم، لدي استفسار عن {product}",
           "maxLength": 200,
-          "multilanguage": true,
-          "conditions": [
-            {
-              "id": "wa_enabled",
-              "op": "=",
-              "value": true
-            }
-          ]
+          "multilanguage": true
         },
         {
           "id": "wa_side",
@@ -3269,7 +3270,7 @@
           "format": "switch",
           "label": "التمرير الانسيابي (الحاسوب)",
           "description": "لا يعمل على الجوال.",
-          "default": false
+          "default": true
         },
         {
           "id": "lite_auto",
@@ -8457,7 +8458,7 @@
           "type": "string",
           "format": "text",
           "label": "نهاية العرض",
-          "description": "بتوقيت السعودية: 2026-12-31 23:59 أو 31/12/2026، بأرقام عربية أو إنجليزية. وقت وحده = يومياً. فارغ = نهاية تخفيض سلة.",
+          "description": "بتوقيت السعودية: 2027-12-31 23:59 أو 31/12/2027، بأرقام عربية أو إنجليزية. وقت وحده = يومياً. فارغ = نهاية تخفيض سلة.",
           "maxLength": 20
         },
         {
@@ -9241,6 +9242,10 @@
                 {
                   "value": "center",
                   "label": "الوسط"
+                },
+                {
+                  "value": "auto",
+                  "label": "تلقائي حسب الصورة"
                 },
                 {
                   "value": "center top",
@@ -10524,7 +10529,7 @@
           "type": "string",
           "format": "text",
           "label": "وقت الإطلاق",
-          "description": "بتوقيت السعودية: 2026-12-31 23:59 أو 31/12/2026، بأرقام عربية أو إنجليزية. فارغ = بلا عدّاد.",
+          "description": "بتوقيت السعودية: 2027-12-31 23:59 أو 31/12/2027، بأرقام عربية أو إنجليزية. فارغ = بلا عدّاد.",
           "maxLength": 20
         },
         {
@@ -10655,6 +10660,40 @@
             }
           ],
           "default": "بداية السطر (يمين بالعربي)"
+        },
+        {
+          "id": "img_pos",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "الجزء الظاهر من الصورة",
+          "description": "«تلقائي»: الوجه في صور الموديل، والقطعة نفسها في صور المنتجات.",
+          "options": [
+            {
+              "value": "center",
+              "label": "الوسط"
+            },
+            {
+              "value": "auto",
+              "label": "تلقائي حسب الصورة"
+            },
+            {
+              "value": "center top",
+              "label": "أعلى الصورة"
+            },
+            {
+              "value": "center 25%",
+              "label": "بين الأعلى والوسط (الوجوه)"
+            },
+            {
+              "value": "center 70%",
+              "label": "بين الوسط والأسفل"
+            },
+            {
+              "value": "center bottom",
+              "label": "أسفل الصورة"
+            }
+          ],
+          "default": "الوسط"
         },
         {
           "id": "head_look",
@@ -12770,6 +12809,40 @@
           "default": "حسب الإعدادات العامة"
         },
         {
+          "id": "img_pos",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "الجزء الظاهر من الصورة",
+          "description": "«تلقائي»: الوجه في صور الموديل، والقطعة نفسها في صور المنتجات.",
+          "options": [
+            {
+              "value": "center",
+              "label": "الوسط"
+            },
+            {
+              "value": "auto",
+              "label": "تلقائي حسب الصورة"
+            },
+            {
+              "value": "center top",
+              "label": "أعلى الصورة"
+            },
+            {
+              "value": "center 25%",
+              "label": "بين الأعلى والوسط (الوجوه)"
+            },
+            {
+              "value": "center 70%",
+              "label": "بين الوسط والأسفل"
+            },
+            {
+              "value": "center bottom",
+              "label": "أسفل الصورة"
+            }
+          ],
+          "default": "الوسط"
+        },
+        {
           "id": "card_price",
           "type": "items",
           "format": "dropdown-list",
@@ -12862,7 +12935,7 @@
           "type": "number",
           "format": "integer",
           "label": "ارتفاع اللوحات على الحاسوب (بكسل)",
-          "description": "من 320 إلى 600. على الجوال: 620.",
+          "description": "من 320 إلى 600. على الجوال: حسب عدد اللوحات.",
           "default": 440,
           "min": 320,
           "max": 600
@@ -13095,7 +13168,7 @@
           "type": "string",
           "format": "text",
           "label": "رابط الحساب",
-          "description": "يبدأ بـ https://.",
+          "description": "يبدأ بـ https://. فارغ = رابط انستقرام في لوحة سلة.",
           "maxLength": 200
         },
         {
@@ -14275,7 +14348,7 @@
           "type": "boolean",
           "format": "switch",
           "label": "زر «الأقرب لموقعي»",
-          "description": "يرتّب الفروع حسب المسافة. يطلب موقع الزائر عند الضغط فقط، ولا يظهر مع فرع واحد.",
+          "description": "يرتّب الفروع حسب المسافة. يطلب موقع الزائر عند الضغط فقط، ولا يظهر مع فرع واحد أو بلا إحداثيات للفروع.",
           "default": false
         },
         {
@@ -16056,6 +16129,40 @@
           ]
         },
         {
+          "id": "img_pos",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "الجزء الظاهر من الصورة",
+          "description": "«تلقائي»: الوجه في صور الموديل، والقطعة نفسها في صور المنتجات.",
+          "options": [
+            {
+              "value": "center",
+              "label": "الوسط"
+            },
+            {
+              "value": "auto",
+              "label": "تلقائي حسب الصورة"
+            },
+            {
+              "value": "center top",
+              "label": "أعلى الصورة"
+            },
+            {
+              "value": "center 25%",
+              "label": "بين الأعلى والوسط (الوجوه)"
+            },
+            {
+              "value": "center 70%",
+              "label": "بين الوسط والأسفل"
+            },
+            {
+              "value": "center bottom",
+              "label": "أسفل الصورة"
+            }
+          ],
+          "default": "الوسط"
+        },
+        {
           "id": "sy_head_size",
           "type": "items",
           "format": "dropdown-list",
@@ -16196,6 +16303,40 @@
               "default": false
             }
           ]
+        },
+        {
+          "id": "img_pos",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "الجزء الظاهر من الصورة",
+          "description": "«تلقائي»: الوجه في صور الموديل، والقطعة نفسها في صور المنتجات.",
+          "options": [
+            {
+              "value": "center",
+              "label": "الوسط"
+            },
+            {
+              "value": "auto",
+              "label": "تلقائي حسب الصورة"
+            },
+            {
+              "value": "center top",
+              "label": "أعلى الصورة"
+            },
+            {
+              "value": "center 25%",
+              "label": "بين الأعلى والوسط (الوجوه)"
+            },
+            {
+              "value": "center 70%",
+              "label": "بين الوسط والأسفل"
+            },
+            {
+              "value": "center bottom",
+              "label": "أسفل الصورة"
+            }
+          ],
+          "default": "الوسط"
         },
         {
           "id": "sy_head_size",
@@ -17375,6 +17516,40 @@
           "label": "إخفاء «تعرف أكثر»",
           "description": "يختفي سطر «تعرف أكثر» تحت الصور التي لها رابط، وتبقى الصورة كلها رابطاً.",
           "default": false
+        },
+        {
+          "id": "img_pos",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "الجزء الظاهر من الصورة",
+          "description": "«تلقائي»: الوجه في صور الموديل، والقطعة نفسها في صور المنتجات.",
+          "options": [
+            {
+              "value": "center",
+              "label": "الوسط"
+            },
+            {
+              "value": "auto",
+              "label": "تلقائي حسب الصورة"
+            },
+            {
+              "value": "center top",
+              "label": "أعلى الصورة"
+            },
+            {
+              "value": "center 25%",
+              "label": "بين الأعلى والوسط (الوجوه)"
+            },
+            {
+              "value": "center 70%",
+              "label": "بين الوسط والأسفل"
+            },
+            {
+              "value": "center bottom",
+              "label": "أسفل الصورة"
+            }
+          ],
+          "default": "الوسط"
         }
       ]
     },
