@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import data from './src/data/saye.json' with { type: 'json' };
-import { groupSlugs, componentSlugs, movedPages } from './src/data/slugs.mjs';
+import { groupSlugs, componentSlugs, movedPages, quickPages } from './src/data/slugs.mjs';
 
 // Settings groups in the editor's order, under the headings the theme uses for them (sy_guide).
 const settingsSections = [
@@ -50,13 +50,18 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'العربية', lang: 'ar', dir: 'rtl' } },
       customCss: ['./src/styles/custom.css'],
-      components: { Head: './src/components/Head.astro' },
+      components: { Head: './src/components/Head.astro', Header: './src/components/Header.astro' },
       sidebar: [
         { label: 'الرئيسية', link: '/' },
+        {
+          label: 'الإعدادات السريعة',
+          items: quickPages.map(([slug, title], i) => ({ label: `${i + 1}. ${title}`, slug: `quick/${slug}` })),
+        },
         {
           label: 'البداية',
           items: [
             { label: 'ابدأ هنا', slug: 'docs/start' },
+            { label: 'ترتيب مقترح للرئيسية', slug: 'docs/home-order' },
             { label: 'الشعار', slug: 'docs/logo' },
             { label: 'أشكال بطاقة المنتج', slug: 'docs/card-styles' },
             { label: 'الخيارات المشتركة بين الأقسام', slug: 'docs/shared' },

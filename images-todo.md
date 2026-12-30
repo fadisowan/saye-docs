@@ -8,6 +8,7 @@
 | `settings-<صفحة المجموعة>.webp` | أعلى صفحة المجموعة، مثل `settings-05-header.webp` |
 | `opt-<id الإعداد>-<القيمة>.webp` | تحت قيمة الإعداد العام، مثل `opt-sy_header_style-capsule.webp` |
 | `opt-<صفحة القسم>-<id الحقل>-<القيمة>.webp` | تحت قيمة الحقل في صفحة القسم، مثل `opt-06-rail-layout-rack.webp` |
+| `quick-<الاسم>.webp` | صفحات الإعدادات السريعة: محرّر سلة الحقيقي ومعاينة الثيم على سلة |
 | `card-<الشكل>.webp` | صفحة أشكال البطاقة (3 / 4) |
 | `logo-light.webp` و`logo-dark.webp` و`logo-wordmark.webp` | صفحة الشعار (16 / 5) |
 | `feature-01.webp` … `feature-06.webp` | الصفحة الأولى (4 / 3) |

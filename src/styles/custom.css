@@ -482,3 +482,72 @@ site-search button[data-open-modal] { min-width: 44px; }
 }
 
 .sl-markdown-content .sy-stats li { margin: 0 !important; }
+
+/* ---------- The beginner's guide: header button and step strip ---------- */
+.sy-header { display: flex; align-items: center; gap: 0.75rem; height: 100%; }
+.sy-header-main { flex: 1 1 auto; min-width: 0; height: 100%; }
+.sy-quick-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding-inline: 1rem;
+  border-radius: var(--sy-r-pill);
+  background: var(--sl-color-accent-high);
+  color: var(--sl-color-black);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sy-quick-btn:hover { background: var(--sl-color-white); }
+.sy-quicknav { margin-bottom: 1.5rem; }
+.sy-quicknav ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.sy-quicknav li { margin: 0 !important; }
+.sl-markdown-content .contains-task-list { list-style: none; padding-inline-start: 0; }
+.sl-markdown-content .task-list-item input { width: 1.1rem; height: 1.1rem; margin-inline-end: 0.5rem; vertical-align: -0.2rem; }
+.sy-quicknav a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--sy-ln);
+  border-radius: var(--sy-r-btn);
+  background: var(--sy-sf);
+  color: var(--sl-color-gray-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.sy-quicknav a:hover { border-color: var(--sl-color-accent); }
+.sy-quicknav-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--sy-sf2);
+  color: var(--sl-color-gray-1);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.sy-quicknav a[aria-current] { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); font-weight: 600; }
+.sy-quicknav a[aria-current] .sy-quicknav-num { background: var(--sl-color-accent-high); color: var(--sl-color-black); }
+/* A panel of the editor is a tall, narrow picture: at the text's width it would fill two screens */
+.image-slot--tall { max-width: 23rem; }
+.sl-markdown-content .image-slot--tall { margin-inline: auto !important; }
+.sl-markdown-content .sy-shots--phone { max-width: 32rem; }
+
+@media (max-width: 49.99rem) {
+  nav.sidebar button { display: grid; place-items: center; padding: 0; }
+  /* The menu button sits over the header's end: Starlight keeps that room itself */
+  .sy-header { gap: 0.5rem; }
+  .sy-quick-btn { padding-inline: 0.75rem; font-size: 0.82rem; }
+  .sy-quick-btn svg { display: none; }
+  .sy-quicknav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-markdown-content .sy-shots--phone { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-markdown-content .sy-shots--phone .image-slot:last-child { max-width: none; }
+}

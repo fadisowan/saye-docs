@@ -68,6 +68,16 @@ export const componentSlugs = {
   'home.blog': '39-blog',
 };
 
+// The beginner's guide «الإعدادات السريعة», in reading order.
+export const quickPages = [
+  ['01-before', 'قبل أن تبدأ'],
+  ['02-basics', 'الإعدادات الأساسية'],
+  ['03-menus', 'القوائم'],
+  ['04-defaults', 'الخيارات الافتراضية'],
+  ['05-blocks', 'المكوّنات الأساسية'],
+  ['06-review', 'راجع قبل النشر'],
+];
+
 // Old addresses (the first version of the guide) and where they go now.
 export const movedPages = {
   'settings/03-announcement': 'settings/04-announcement',

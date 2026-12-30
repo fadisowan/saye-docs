@@ -1,0 +1,17 @@
+---
+/**
+ * Starlight's header with one thing more: a button to the beginner's guide, on every page and at every
+ * width (Starlight's own right-hand group is hidden on phones). Compare with
+ * @astrojs/starlight/components/Header.astro on an upgrade.
+ */
+import DefaultHeader from '@astrojs/starlight/components/Header.astro';
+import { base } from '../data/slugs.mjs';
+const here = Astro.url.pathname.includes('/quick/');
+---
+<div class="sy-header">
+  <div class="sy-header-main"><DefaultHeader {...Astro.props} /></div>
+  <a class="sy-quick-btn" href={`${base}/quick/01-before/`} aria-current={here ? 'true' : undefined}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></svg>
+    <span>الإعدادات السريعة</span>
+  </a>
+</div>

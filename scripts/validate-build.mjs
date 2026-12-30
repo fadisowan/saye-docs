@@ -2,12 +2,12 @@
 // points to a file in dist/. Run after `npm run build`.
 import fs from 'node:fs';
 import path from 'node:path';
-import { groupSlugs, componentSlugs, movedPages } from '../src/data/slugs.mjs';
+import { groupSlugs, componentSlugs, movedPages, quickPages } from '../src/data/slugs.mjs';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const base = '/saye-docs/';
 const pages = [
-  '', 'docs/start/', 'docs/logo/', 'docs/card-styles/', 'docs/shared/', 'docs/faq/', 'docs/updates/', 'docs/preview-status/',
+  '', ...quickPages.map(([s]) => `quick/${s}/`), 'docs/start/', 'docs/home-order/', 'docs/logo/', 'docs/card-styles/', 'docs/shared/', 'docs/faq/', 'docs/updates/', 'docs/preview-status/',
   'settings/', ...Object.values(groupSlugs).map((s) => `settings/${s}/`),
   'components/', ...Object.values(componentSlugs).map((s) => `components/${s}/`),
   ...Object.keys(movedPages).map((s) => `${s}/`),
@@ -23,6 +23,9 @@ const notFound = path.join(dist, '404.html');
 if (!fs.existsSync(notFound)) problems.push('صفحة ناقصة: 404.html (صفحة الرابط الخاطئ)');
 else if (!/<html[^>]*lang="ar"/.test(fs.readFileSync(notFound, 'utf8'))) problems.push('404.html ليست صفحة الدليل العربية');
 
+// The button to the beginner's guide stands in the header of every page.
+const QUICK_BUTTON = 'class="sy-quick-btn"';
+
 const htmlFiles = [];
 (function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -34,6 +37,7 @@ const htmlFiles = [];
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
+  if (html.includes('<header') && !html.includes(QUICK_BUTTON)) problems.push(`زر الإعدادات السريعة غائب: ${path.relative(dist, file)}`);
   // «و**«نص»**» is not bold in Markdown: the stars reach the reader
   if (html.replace(/<(script|style|pre|code)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '').includes('**')) problems.push(`علامات ** ظاهرة في النص: ${path.relative(dist, file)}`);
   for (const [, url] of html.matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {

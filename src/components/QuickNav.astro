@@ -1,0 +1,16 @@
+---
+/** Where the reader stands in the beginner's guide: the six pages as one numbered strip. */
+import { quickPages, base } from '../data/slugs.mjs';
+const { step } = Astro.props as { step: number };
+---
+<nav class="sy-quicknav not-content" aria-label="خطوات الإعدادات السريعة">
+  <ol role="list">
+    {quickPages.map(([slug, title], i) => (
+      <li>
+        <a href={`${base}/quick/${slug}/`} aria-current={i + 1 === step ? 'step' : undefined}>
+          <span class="sy-quicknav-num" aria-hidden="true">{i + 1}</span>{title}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

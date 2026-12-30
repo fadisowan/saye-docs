@@ -18,7 +18,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/previews/*
 // `auto`: the picture's own shape, whole (a strip stays a strip); the given ratio is for the empty frame only
 const found = files[`../assets/previews/${file}`]?.default;
 ---
-<figure class="image-slot" style={`--slot-ratio: ${ratio === 'auto' ? (found ? `${found.width} / ${found.height}` : '16 / 10') : ratio}`}>
+<figure class:list={['image-slot', found && found.height > found.width * 1.15 && file.startsWith('quick-') && !file.includes('phone') && 'image-slot--tall']} style={`--slot-ratio: ${ratio === 'auto' ? (found ? `${found.width} / ${found.height}` : '16 / 10') : ratio}`}>
   {found ? (
     <Image src={found} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 50rem) 100vw, 40rem" />
   ) : (

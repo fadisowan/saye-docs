@@ -1,0 +1,51 @@
+---
+title: ترتيب مقترح للرئيسية
+description: ترتيب أقسام الصفحة الرئيسية كما في متجر المعاينة، ومتى تضيف الأقسام الأخرى.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="note" title="أول مرة؟">
+  ستة أقسام تكفي للبداية. ابدأ من [المكوّنات الأساسية](/saye-docs/quick/05-blocks/).
+</Aside>
+
+ترتيب مأخوذ من متجر المعاينة، وهو متجر أزياء وعطور: الواجهة والقصة، ثم التصنيفات والجديد، ثم الأقسام التي تُستعرض فيها القطع، ثم العروض والمجموعات، ثم ما يقرّب الزائر من المتجر، ثم الأسئلة.
+
+| # | القسم | شكله في متجر المعاينة |
+|---|---|---|
+| 1 | [الواجهة الرئيسية](/saye-docs/components/01-hero/) | صورة كاملة بعرض الشاشة |
+| 2 | [شريط كلمات متحرك](/saye-docs/components/02-marquee/) | كبسولات بصور |
+| 3 | [قصة المتجر](/saye-docs/components/03-story/) | فقرة تضيء كلماتها |
+| 4 | [بطاقات التصنيفات](/saye-docs/components/04-collections/) | بطاقات طويلة تنزلق مع التمرير |
+| 5 | [منتجات بتبويبات التصنيفات](/saye-docs/components/05-new-season/) | شبكة من 4 منتجات في الصف |
+| 6 | [رف منتجات يُسحب](/saye-docs/components/06-rail/) | المسرح |
+| 7 | [بنر بجانب منتجات](/saye-docs/components/08-night-edit/) | بنر بجانب صف يُسحب |
+| 8 | [غرفة القياس](/saye-docs/components/27-fitting-room/) | استوديو داكن وبطاقات تطفو |
+| 9 | [ركن العطور](/saye-docs/components/24-perfume-bar/) | منصّة دوّارة |
+| 10 | [منصّة الإطلالات](/saye-docs/components/28-looks/) | منصّة |
+| 11 | [عرض بعدّاد تنازلي](/saye-docs/components/12-flash-sale/) | بلا خلفية، وبطاقة «الخيارات عند مرور المؤشر» |
+| 12 | [لحظات بصور ومنتجات](/saye-docs/components/07-moments/) | بطاقات تتكدّس |
+| 13 | [فاترينة بلوحات تتسع](/saye-docs/components/22-vitrine/) | للمجوهرات |
+| 14 | [خزانة منتجات بعيون مربعة](/saye-docs/components/26-cabinet/) | للإكسسوارات، صفّان |
+| 15 | [إطلاق منتج بعدّاد](/saye-docs/components/17-limited-drop/) | قطعة الموسم |
+| 16 | [تسوّق الإطلالة](/saye-docs/components/19-shop-the-look/) | نقطتان على الصورة |
+| 17 | [اختبار يقترح منتجاً](/saye-docs/components/21-quiz/) | سؤالان، وصندوق داكن |
+| 18 | [التسوّق حسب المناسبة](/saye-docs/components/18-shop-by-occasion/) | تبويبان |
+| 19 | [قصص بالفيديو](/saye-docs/components/09-stories/) | صف قصص |
+| 20 | [مزايا المتجر](/saye-docs/components/11-perks/) | شريط بين خطين |
+| 21 | [مقالات المدونة](/saye-docs/components/10-journal/) | بطاقات |
+| 22 | [فروعنا على الخريطة](/saye-docs/components/25-branches/) | من فروع سلة |
+| 23 | [آراء العملاء المكتوبة](/saye-docs/components/30-custom-testimonials/) | آراء مكتوبة |
+| 24 | [الأسئلة الشائعة](/saye-docs/components/14-faq/) | مع بطاقة تتبّع الطلب |
+
+<Aside type="tip" title="لا تحتاجها كلها">
+  ابدأ بالواجهة والتصنيفات وقسمين للمنتجات والأسئلة والمزايا، ثم أضف ما يناسب منتجاتك. القسم نفسه يمكن إضافته أكثر من مرة بشكل مختلف.
+</Aside>
+
+أقسام لم ترد في الترتيب، ومتى تفيد:
+
+- [تقييمات المتجر](/saye-docs/components/16-testimonials/): بعد أن تصلك تقييمات حقيقية.
+- [صور انستقرام بمنتجاتها](/saye-docs/components/23-instagram-shop/): إن كان لك حساب بصور منتجات.
+- [محدد المقاس](/saye-docs/components/20-size-finder/): بعد كتابة جدول مقاساتك.
+- [الماركات](/saye-docs/components/29-brands/): إن كنت تبيع أكثر من ماركة.
+- [تتبّع الطلب](/saye-docs/components/15-order-tracking/) و[بنرات ترويجية](/saye-docs/components/13-promo-banners/)، وأقسام سلة الأساسية التسعة (من [الصور المتحركة](/saye-docs/components/31-full-width-slider/) إلى [المقالات المختارة](/saye-docs/components/39-blog/)).
